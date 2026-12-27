@@ -1,22 +1,3 @@
-[![Discourse Topics][discourse-shield]][discourse-url]
-[![Issues][issues-shield]][issues-url]
-[![Latest Releases][release-shield]][release-url]
-[![Contributor Shield][contributor-shield]][contributors-url]
-
-[discourse-shield]:https://img.shields.io/discourse/topics?label=Discuss%20This%20Tool&server=https%3A%2F%2Fdeveloper.sailpoint.com%2Fdiscuss
-[discourse-url]:https://developer.sailpoint.com/discuss/tag/workflows
-[issues-shield]:https://img.shields.io/github/issues/sailpoint-oss/repo-template?label=Issues
-[issues-url]:https://github.com/sailpoint-oss/repo-template/issues
-[release-shield]: https://img.shields.io/github/v/release/sailpoint-oss/repo-template?label=Current%20Release
-[release-url]:https://github.com/sailpoint-oss/repo-template/releases
-[contributor-shield]:https://img.shields.io/github/contributors/sailpoint-oss/repo-template?label=Contributors
-[contributors-url]:https://github.com/sailpoint-oss/repo-template/graphs/contributors
-
-# IIQ Applications Entitlements Plugin 
-[Explore the docs »](https://your-link-to-colab-topic-here)
-
-[New to the CoLab? Click here »](https://developer.sailpoint.com/discuss/t/about-the-sailpoint-developer-community-colab/11230)
-
 <img width="1280" height="742" alt="application-entitlements-plugin-cover" src="https://github.com/user-attachments/assets/3c37e0f5-42d6-4638-95cb-cdcd5d61a953"/>
 
 # Application Entitlements
@@ -63,7 +44,10 @@
 
 ## Configuration
 
-- No additional configuration is required after installation.
+### Required right
+The tab and its REST endpoints require the out-of-the-box SPRight `ManageApplication`, which is included in the Application Administrator capability. No additional setup is needed: anyone who can manage applications can use the tab. System Administrators always have access.
+
+Users without this right do not see the tab, and direct REST calls return HTTP 403. Users can only open applications within their controlled scopes; any other application id also returns HTTP 403.
 
 ## Verification
 
@@ -83,16 +67,25 @@
 - **ID link** - opens the entitlement's edit page in a new browser tab.
 - **Row click** - opens the standard IdentityIQ entitlement details for that entitlement.
 
+## Building From Source
+
+- Requires Java, [Apache Ant](https://ant.apache.org/) and an IdentityIQ installation (the build compiles against its `WEB-INF/classes` and `WEB-INF/lib`).
+- Set `iiq.home` to your IdentityIQ web application folder, using any one of these:
+  - Command line: `ant -Diiq.home=/path/to/identityiq package`
+  - Environment variable: `IIQ_HOME`
+  - A `build.local.properties` file containing `iiq.home=...` (ignored by git)
+- `ant package` builds `build/ApplicationEntitlementsPlugin/dist/ApplicationEntitlementsPlugin.<version>.zip`.
+- `ant release` builds the ZIP and a `.sha256` checksum file next to it.
+- Build output is not stored in the repository. Release ZIPs are built by CI from a version tag and published on the GitHub **Releases** page together with their SHA-256 checksum.
+
+## Verify Your Download
+
+1. Download the ZIP and its `.sha256` file from the same GitHub release.
+2. Check the ZIP against the checksum:
+   - Linux or macOS: `sha256sum -c ApplicationEntitlementsPlugin.<version>.zip.sha256` (macOS: `shasum -a 256 -c ...`)
+   - Windows PowerShell: `Get-FileHash ApplicationEntitlementsPlugin.<version>.zip -Algorithm SHA256`, then compare the result with the value in the `.sha256` file.
+3. To confirm the ZIP matches the tagged source, check out the release tag (`git checkout v<version>`), run `ant -Diiq.home=... package`, and compare the contents of both ZIPs (for example `unzip -l`). The ZIP files themselves can differ byte for byte because they store file timestamps, so compare the contents and not the hash of your rebuild.
+
 ## Feedback
 
 - For bugs, feature enhancement requests, issues, or questions please contact me on [LinkedIn](https://www.linkedin.com/in/infantrex) or rexajith55@gmail.com
-
-
-<!-- LICENSE -->
-## License
-
-Distributed under the MIT License. See `LICENSE.txt` for more information.
-
-<!-- CONTACT -->
-## Discuss
-[Click Here](https://developer.sailpoint.com/dicuss/tag/{tagName}) to discuss this tool with other users.
